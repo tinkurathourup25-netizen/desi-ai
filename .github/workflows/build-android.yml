@@ -54,6 +54,13 @@ jobs:
           fi
           grep -n "uses-permission" "$MANIFEST"
 
+      - name: Set the DESI AI launcher icon
+        run: |
+          cd "$SRC_DIR"
+          python3 -m pip install --quiet --disable-pip-version-check pillow
+          python3 tool/make_icons.py
+          python3 tool/patch_android.py
+
       - name: Dependencies, analyze and tests
         run: |
           cd "$SRC_DIR"
